@@ -1,0 +1,23 @@
+---
+title: "My AI Manifesto"
+author: "Melanie Anderson"
+page-layout: full
+---
+
+::: {.manifesto}
+
+**I will use AI with purpose, ownership, and integrity.**
+
+AI has the potential to make me more efficient, productive, and capable if I remain in control and actively engaged in my work. I will use AI to enhance and bridge the gap in my skill set. Even with AI integration, I will be fully responsible for my results and work.
+
+Before I turn to AI, I will think through a project’s purpose and deliverables. AI will be a tool that I use to accomplish these things, but not the sole creative influence. It is important for me to collaborate with AI to explore and accomplish my work more efficiently, while still being the guiding and driving force.
+
+I will prioritize understanding my work and outputs above completion. I will thoroughly check numbers and results as I go and before I present to others. It is important for me to understand the work well enough to explain and answer questions if there are any. I will also push back against AI to make sure the information is accurate.
+
+I will not accept everything that AI gives me. I will ask for sources and validate information before accepting an idea or code. I will also challenge the assumptions the AI has made to ensure ideas are well supported.
+
+I will take accountability and responsibility for my usage of AI. I will be transparent about its involvement and explicitly state limitations and assumptions that were made. I will review all outputs before distributing or presenting information to ensure what I share is accurate.
+
+I will also continue to learn more about processes and problem-solving. I will work towards strengthening my critical thinking and make sure I understand vocabulary and technical knowledge surrounding a project, rather than solely relying on the usage of AI. I will also use AI to expand my knowledge and become more capable in a variety of areas.
+
+:::

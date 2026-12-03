@@ -1,0 +1,38 @@
+---
+title: "Melanie Anderson"
+subtitle: "Business Analytics & Finance"
+page-layout: full
+title-block-banner: true
+listing:
+  id: featured-projects
+  contents: projects
+  type: grid
+  sort: "date desc"
+  fields: [image, title, description, categories]
+  include:
+    featured: true
+  max-items: 3
+---
+
+## Welcome to my portfolio!
+
+I'm a Business Analytics student at Brigham Young University--Idaho with a minor in Finance. I'm curious about what drives people's decisions, how businesses can improve, and how data can help us better understand the world around us.
+
+I created this website as a place to share my work, explore questions that interest me, and document what I learn along the way. It houses a growing collection of analytical projects that reflect my interests, experiences, and development as a professional.
+
+## Featured projects
+
+Explore some of my recent work, from investigating consumer rating patterns to developing interactive geospatial analyses.
+
+::: {#featured-projects}
+:::
+
+[Explore all projects →](projects/index.qmd){.btn .btn-primary}
+
+## My approach
+
+I believe good analysis begins with curiosity, requires careful reasoning, and should ultimately help someone better understand a question or make a decision. I value accuracy, creativity, and taking ownership of my work.
+
+## Get to know me
+
+[About](about.qmd) · [Resume](resume.qmd) · [Skills](skills.qmd) · [Manifesto](manifesto.qmd)

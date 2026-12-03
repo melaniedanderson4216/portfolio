@@ -1,0 +1,63 @@
+---
+title: "Seattle Stay Areas: A Geospatial Analysis of Reported Offenses"
+description: "An interactive geospatial analysis that helps visitors compare Seattle stay areas through reported-offense density, offense composition, timing, and geographic concentration."
+date: "2026-10-20"
+featured: true
+categories: [R, Data Wrangling, Data Visualization, Quarto, Data Integration, Temporal Data Analysis, Geospatial Analysis, Interactive Data Visualization]
+tools: [R, Quarto, sf, arrow, Leaflet]
+image: thumbnail.png
+resources:
+  - interactive-report.html
+  - report.pdf
+---
+
+## The problem
+
+Choosing where to stay in an unfamiliar city involves balancing cost, access, and context about the surrounding area. I built Seattle StaySafe as an interactive prototype to help visitors compare potential Seattle stay areas using reported 2025 Seattle Police Department offense patterns. The goal was to support more informed accommodation research, not to predict an individual's safety or label a neighborhood safe or unsafe.
+
+That distinction shaped the project. A raw count can make a large area look more active simply because it covers more land, while a density measure can show geographic concentration without describing a visitor's likelihood of harm. I designed the experience to keep those measures separate and to make the underlying uncertainty visible.
+
+## My approach
+
+I combined 2025 Seattle Police Department offense data with official City of Seattle Community Reporting Area boundaries and an optional September 2026 Inside Airbnb Seattle listing snapshot. I used R, Quarto, `arrow`, `sf`, and Leaflet to build a reproducible workflow that cleans the data, validates geographic fields, calculates land-area density, and presents the results through interactive maps and filters.
+
+I made several methodological choices deliberately:
+
+- I treated SPD records as **offense-level reports**, not unique incidents, victims, or measures of personal safety.
+- I excluded **8,406** `NOT_A_CRIME` records from the analytical views while retaining them in the cleaned data for auditability.
+- I calculated density as reported offenses per square kilometer of land area, excluding water, so geographic concentration could be compared across differently sized reporting areas.
+- I kept records without usable coordinates in nonspatial summaries, but only mapped the **59,704** included records with valid public coordinates.
+- I kept the 2025 offense data and September 2026 Airbnb snapshot analytically separate. The listing layer provides accommodation context; it does not create a safety score or imply current availability.
+
+## The work
+
+I first checked date coverage, required fields, duplicate identifiers, coordinate quality, spatial alignment, and coordinate reference-system units. The final offense dataset contained **78,011** 2025 records; after excluding `NOT_A_CRIME`, **69,605** records remained for analysis. I preserved missing and invalid coordinates rather than attempting to infer a location, because repairing them would overstate the precision of the public data.
+
+For spatial analysis, I used EPSG:2285, a Seattle-appropriate projected coordinate system, for area calculations and spatial joins. I joined valid offense points to land-only Community Reporting Areas and verified **59,496** assigned records with no duplicate assignments; **208** valid points did not match a reporting area. This made the limits of each visual explicit instead of hiding differences in its population.
+
+The interactive report below moves from area comparison to offense mix, time patterns, and local mapped concentration. Each view answers a different decision-support question, so I avoided collapsing them into a single ranking or recommendation. I embedded the report once so the four views share one dataset load.
+
+## The result
+
+The strongest result is that volume and concentration tell different stories. Downtown Commercial Core had the highest reported-offense density at **2,870 per km²**, while Capitol Hill had the largest mapped count among the five highest-density areas at **4,517**. Comparing both measures gives a more useful starting point than relying on either one alone.
+
+Offense composition and timing add important context. Property offenses accounted for **48,763 records (70.1%)**, compared with **12,259 violent-offense records (17.6%)**. The largest day-hour cell was **Friday at 6 p.m.**, with **622** reported offenses with valid occurrence times. These are descriptive patterns in reported data, not evidence of visitor behavior, personal risk, or causes of crime.
+
+### Interactive report
+
+The report presents four connected views in sequence: reporting-area density, offense composition, day-and-hour activity, and mapped concentrations. The hotspot radius changes visual smoothing only, not the number of mapped records.
+
+<iframe class="interactive-report interactive-report--full" src="interactive-report.html" title="Interactive Seattle reported-offense analysis" loading="lazy"></iframe>
+
+## What I learned
+
+This project strengthened my judgment about how to translate complex spatial data into a practical, responsible decision-support experience. I learned that a useful interface does not need to imply certainty: showing counts, density, offense mix, timing, and data-quality boundaries side by side gives a reader more context without claiming to predict safety.
+
+I used AI as a development aid while retaining responsibility for the analytical choices, validation, interpretation, and final communication. Consistent with my approach to AI, I reviewed the data definitions and outputs, documented assumptions, and kept the project focused on claims the evidence supports.
+
+## Links
+
+- [Open the full interactive report](interactive-report.html)
+- [Download the original report PDF](report.pdf)
+- Data: [Seattle Police Department Crime Data](https://data.seattle.gov/d/tazs-3rd5)
+- Data: [Inside Airbnb Seattle](https://insideairbnb.com/get-the-data/)

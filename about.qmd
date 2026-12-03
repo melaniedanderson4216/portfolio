@@ -1,0 +1,33 @@
+---
+title: "About"
+image: profile.jpg
+about:
+  template: jolla
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/melaniedanderson4216
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/melanie-danielle-anderson/
+---
+
+## My approach
+
+I am interested in using data, critical thinking, and clear communication to understand business problems and identify practical opportunities for improvement.
+
+## Education
+
+- B.S. in Business Analytics, minor in Finance
+- Brigham Young University–Idaho
+- Expected graduation: December 2026
+
+## Professional interests
+
+Business analytics, process improvement, consumer insights, business strategy, and responsible AI integration.
+
+## This portfolio
+
+Each project documents the question, reasoning, approach, results, limitations, and practical significance of the work.
+
+<!-- Add a personal introduction and examples of work you are proud of after review. -->

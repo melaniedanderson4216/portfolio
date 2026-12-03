@@ -1,0 +1,49 @@
+/* Keep project titles distinct while preserving the editorial heading face. */
+.quarto-grid-item .card-title { font-weight: 700; }
+
+/* Give cards a restrained border and a little room to breathe. */
+.quarto-grid-item { border-color: #a8b8a2; border-radius: 0.35rem; }
+
+/* Prevent long-form text from becoming hard to scan on wide screens. */
+#quarto-document-content > p { max-width: 46rem; }
+
+/* Preserve compact, readable notes in the muted supporting color. */
+.skill-note { color: #52685a; font-size: 0.9rem; }
+
+/* Give the manifesto a quiet, readable long-form treatment without affecting other pages. */
+.manifesto {
+  max-width: 46rem;
+  margin: 2rem auto 4rem;
+  font-size: 1.1rem;
+  line-height: 1.85;
+}
+
+.manifesto p {
+  margin-bottom: 1.75rem;
+}
+
+.manifesto p:first-child {
+  color: #1f5a3d;
+  font-size: 1.32rem;
+  line-height: 1.45;
+  margin-bottom: 2rem;
+}
+
+/* Keep embedded project reports usable without pulling their interface outside the page. */
+.interactive-report {
+  width: 100%;
+  border: 1px solid #a8b8a2;
+  border-radius: 0.35rem;
+  background: #fff;
+  margin: 0.75rem 0 2.5rem;
+}
+
+.interactive-report--full {
+  height: 3900px;
+}
+
+@media (max-width: 700px) {
+  .interactive-report--full {
+    height: 4800px;
+  }
+}

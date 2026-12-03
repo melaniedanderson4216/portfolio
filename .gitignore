@@ -1,0 +1,10 @@
+/.quarto/
+**/*.quarto_ipynb
+.DS_Store
+/docs/
+skills-listing.json
+.venv/
+.env
+.env.*
+__pycache__/
+.brand-preview/

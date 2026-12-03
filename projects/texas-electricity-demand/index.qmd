@@ -1,0 +1,57 @@
+---
+title: "Understanding the Rhythms of Texas Electricity Demand"
+subtitle: "How time, season, and Dallas weather related to ERCOT demand in 2025"
+description: "I integrated hourly ERCOT demand and Dallas weather data to identify observed seasonal, daily, and temperature-related demand patterns."
+date: "2026-11-12"
+categories: [R, Data Wrangling, Data Visualization, Quarto, Data Integration, Temporal Data Analysis]
+featured: true
+tools: [R, Quarto]
+image: thumbnail.png
+---
+
+## The problem
+
+Electricity demand must be balanced as it occurs, so knowing when demand has been highest can inform planning discussions. I examined a full year of ERCOT electricity demand to understand the observed rhythms of demand across seasons and hours of the day, and how those patterns related to Dallas temperature.
+
+The goal was not to build or validate a forecasting model. Instead, I focused on creating a reliable, readable account of 2025 demand patterns that distinguishes actual peaks, average hourly profiles, and fitted temperature relationships.
+
+## My approach
+
+I joined **8,760 hourly observations** from the [U.S. Energy Information Administration's Hourly Electric Grid Monitor](https://www.eia.gov/electricity/930-content/about.html) with hourly Dallas temperatures from the [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api).
+
+I treated the EIA timestamps as UTC hour-ending labels and joined them directly to the Open-Meteo timestamps, which were also requested in GMT. I then converted the timestamps to `America/Chicago` for hour-of-day, day-of-week, season, and local-date analysis. I verified that this conversion produced the expected 23-hour spring and 25-hour fall daylight-saving days, then checked the joined data for missing and duplicate observations.
+
+Dallas is a useful weather reference point, but it is not a complete representation of weather across the ERCOT region. I therefore describe weather and demand as associated patterns, not as a causal relationship.
+
+## The work
+
+I cleaned and validated the two source files, preserved the original time labels, and built temporal features from the verified local timestamps. I used R to summarize demand by season, hour, and temperature and created visualizations designed to answer three connected questions:
+
+1. When did demand tend to be highest during the year and day?
+2. How did observed demand vary across mild, cold, and hot Dallas temperatures?
+3. What did an unusually cold February period look like compared with a typical winter pattern?
+
+## The result
+
+The highest observed hourly demand in 2025 was **83,597 MW** on **August 18**. Summer had the highest average hourly demand at **64,502 MW**, and its average daily profile reached a typical high of **76,475 MW at 5 p.m. Central Time**. In contrast, winter's average daily profile peaked at **55,034 MW at 9 a.m. Central Time**.
+
+![Four seasonal panels of hourly ERCOT demand profiles. Thin lines show complete local days, shaded bands show the middle 50% of days, and thick lines show seasonal averages. Annotations identify the February 20 cold outbreak and August 18 heat-wave demand peak.](thumbnail.png){fig-alt="Seasonal daily ERCOT demand profiles showing an August 18 peak of 83,597 MW and different average hourly rhythms across winter, spring, summer, and fall." fig-cap="Observed demand followed different daily rhythms by season. The highlighted dates are observed events, not forecasts."}
+
+The fitted temperature-demand relationship was lowest near **56.9°F** and rose in both colder and hotter Dallas conditions. This is a fitted description of the observed 2025 data, not evidence that temperature alone caused demand changes. At the same temperature, demand may differ because of season, time of day, schedules, and other factors.
+
+![Season-specific scatterplot of ERCOT hourly demand and Dallas temperature with smooth curves. The curves show lower fitted demand near mild temperatures and higher fitted demand in colder and hotter conditions.](temperature-demand.png){fig-alt="A season-specific temperature-demand scatterplot showing a U-shaped fitted relationship, with demand lowest near 56.9 degrees Fahrenheit and higher in colder and hotter conditions." fig-cap="Dallas temperature is a proxy for weather across ERCOT, and the fitted curves describe association rather than causation."}
+
+The February cold-weather case study shows why a typical seasonal profile does not capture every observed day. Dallas reached **12.8°F** at 7 a.m. on February 20, and ERCOT demand reached **80,150 MW** one hour later. The pattern provides a concrete example of sustained elevated demand during an unusually cold period; it does not measure grid reliability or reserve requirements.
+
+![Two-panel time series for February 17–22, 2025. The top panel shows Dallas temperature falling below freezing, while the bottom panel shows ERCOT demand rising above the typical same-hour winter pattern, including an 80,150 MW peak on February 20.](february-cold-snap.png){fig-alt="February 17 through 22 time series showing a cold Dallas period and elevated ERCOT demand, including an 80,150 MW peak on February 20." fig-cap="Observed demand was elevated during this cold-weather period compared with the same-hour winter benchmark."}
+
+## What I learned
+
+This project strengthened my approach to working with real-world temporal data. I learned that a time-zone decision is an analytical decision: interpreting the source timestamps as UTC hour-ending labels preserved the expected daylight-saving pattern and produced plausible Central Time demand rhythms.
+
+I also learned to keep practical interpretation proportionate to the evidence. Historical demand patterns can support planning conversations about when attention may be most valuable, but this one-year analysis does not establish operational requirements, evaluate grid reliability, or provide a validated forecast. Dallas weather is only one proxy for a much larger service region, and electricity demand also reflects schedules, holidays, economic activity, generation, and grid operations.
+
+## Links
+
+- Data: [U.S. Energy Information Administration, Hourly Electric Grid Monitor / Form EIA-930](https://www.eia.gov/electricity/930-content/about.html)
+- Data: [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api)

@@ -1,0 +1,62 @@
+---
+title: "Do Movie Audiences Agree?"
+subtitle: "A comparison of 49,894 movie ratings"
+description: "I compared MovieLens 25M and IMDb movie ratings to show where audiences practically agree and how uncertainty changes the interpretation."
+date: "2026-11-28"
+categories: [R, SQL, DuckDB, Data Wrangling, Statistical Analysis, Data Visualization, Quarto]
+featured: true
+tools: [R, SQL, DuckDB, Quarto]
+image: thumbnail.png
+---
+
+*Exploring practical agreement and statistical uncertainty across MovieLens 25M and IMDb.*
+
+## The problem
+
+MovieLens and IMDb both collect movie ratings, but from different communities. I wanted to answer a practical question: **when the two sites rate the same movie, do their audiences reach similar conclusions?**
+
+This required more than comparing two columns. I needed to connect large datasets from separate sources, make their rating scales comparable, validate the comparison population, and explain the results without treating a statistical measure as automatically meaningful in practice.
+
+## My approach
+
+I worked with the [MovieLens 25M dataset](https://files.grouplens.org/datasets/movielens/ml-25m.zip) and [IMDb Non-Commercial Datasets](https://datasets.imdbws.com/). I built and validated separate DuckDB databases, then used MovieLens's IMDb identifiers to link movie records across the two sources.
+
+MovieLens ratings use a 0.5--5 scale, so I converted them to a 1--10 scale before calculating each movie's average rating. The descriptive comparison includes movies with at least one MovieLens rating and a nonmissing IMDb average: **49,894 movies**. For confidence intervals, I used the **41,726 movies with at least two MovieLens ratings**, because a one-rating movie has no sample standard deviation.
+
+I treated two ideas separately:
+
+- **Practical agreement:** MovieLens and IMDb averages are within one rating point.
+- **Interval inclusion:** IMDb's average falls inside MovieLens's 95% t confidence interval.
+
+The second measure describes whether one average falls within an interval around the other. It is not a formal two-sample test of whether the platforms differ.
+
+## The work
+
+I used SQL and DuckDB to keep large joins, filters, and movie-level summaries in the database rather than moving raw ratings into R. I validated source-to-table counts, keys, missing-value handling, numeric ranges, and relationships before analyzing the linked records.
+
+For each confidence-interval-eligible movie, I calculated a MovieLens mean, sample standard deviation, rating count, and two-sided 95% t confidence interval. I then created aggregate visual summaries in R and Quarto so a nontechnical reader can see both the overall pattern and the role of uncertainty.
+
+## The result
+
+Across all **49,894** descriptive comparisons, **74.2%** of MovieLens and IMDb averages were within one point. The distribution is centered near zero with a modest tendency for IMDb to rate movies higher, but the main practical takeaway is broad agreement.
+
+![Histogram of MovieLens average rating minus IMDb average rating for 49,894 movies. A shaded band from minus one to plus one rating points contains 74.2% of movies; values left of zero indicate higher IMDb averages and values right of zero indicate higher MovieLens averages.](thumbnail.png){fig-alt="Histogram of 49,894 MovieLens-minus-IMDb rating differences, with 74.2% inside the shaded one-point agreement band." fig-cap="Most cross-platform movie ratings differ by less than one point. The full distribution is shown; no theoretical curve is fitted."}
+
+Rating count changes the story in two different ways. In the group with 100 or more MovieLens ratings, **98.3%** of movies are within one point, showing strong practical agreement. In that same group, **41.0%** of IMDb averages fall inside MovieLens's 95% t interval. This lower descriptive inclusion rate does not establish a statistically significant platform difference: with more MovieLens ratings, the interval becomes narrower, so even a small practical gap can fall outside it.
+
+![Line chart by MovieLens rating-count group. Practical agreement within one point rises from about 58% for 2–4 ratings to 98.3% for 100 or more ratings, while descriptive IMDb inclusion in MovieLens 95% intervals falls to 41.0% in the largest group.](agreement-and-interval-inclusion.png){fig-alt="Two-line chart showing practical agreement increasing and descriptive interval inclusion decreasing as MovieLens rating counts rise." fig-cap="Practical agreement and interval inclusion answer different questions. Both series use the same confidence-interval-eligible movies within each rating-count group."}
+
+The examples below hold the practical rating gap constant while showing how interval width changes with the number and variability of MovieLens ratings. They make the key reasoning visible: interval inclusion reflects both the size of the gap and the precision of the MovieLens estimate.
+
+![Three movie examples with the same 0.50-point difference between MovieLens and IMDb averages but confidence intervals of different widths, from 0.89 to 12.71 rating points.](interval-examples.png){fig-alt="Three equal 0.50-point MovieLens–IMDb rating gaps paired with increasingly wide MovieLens confidence intervals, demonstrating that interval width depends on the underlying ratings." fig-cap="The same practical gap can be inside or outside a MovieLens interval depending on the interval's width."}
+
+## What I learned
+
+This project taught me to slow down when an analytical result appears contradictory. Higher rating counts were associated with closer MovieLens and IMDb averages, while narrower MovieLens intervals made descriptive IMDb inclusion less common. Those patterns are compatible because practical agreement and interval inclusion measure different things.
+
+I also learned that careful linkage and population definitions are part of the analysis, not setup work to hide. Both rating sites have self-selected audiences, IMDb individual-rating variance was unavailable, and this comparison cannot explain why audiences differ. I treated the results as descriptive patterns rather than causal evidence or a claim that either platform represents all moviegoers.
+
+## Links
+
+- Data: [MovieLens 25M](https://files.grouplens.org/datasets/movielens/ml-25m.zip)
+- Data: [IMDb Non-Commercial Datasets](https://datasets.imdbws.com/)

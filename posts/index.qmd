@@ -1,0 +1,7 @@
+---
+title: "Writing"
+page-layout: full
+title-block-banner: true
+---
+
+No posts are available yet.

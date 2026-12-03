@@ -1,0 +1,12 @@
+---
+title: "Resume"
+page-layout: full
+resources:
+  - assets/resume_melanie_anderson.pdf
+---
+
+Download a copy of my resume as a PDF.
+
+<a class="btn btn-primary" href="assets/resume_melanie_anderson.pdf" download="Melanie_Anderson_Resume.pdf" type="application/pdf">Download my resume (PDF)</a>
+
+[Open the PDF in a new tab](assets/resume_melanie_anderson.pdf){target="_blank" rel="noopener"}

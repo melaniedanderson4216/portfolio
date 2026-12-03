@@ -1,0 +1,29 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Melanie Anderson"
+  description: "Business analytics portfolio"
+  site-url: https://melaniedanderson4216.github.io/portfolio
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - projects/index.qmd
+      - href: resume.qmd
+        text: Resume
+      - manifesto.qmd
+    right:
+      - about.qmd
+      - icon: github
+        href: https://github.com/melaniedanderson4216
+      - icon: linkedin
+        href: https://www.linkedin.com/in/melanie-danielle-anderson/
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css

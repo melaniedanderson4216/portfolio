@@ -1,0 +1,19 @@
+color:
+  palette:
+    ink: "#292d2a"
+    accent: "#1f5a3d"
+    sage: "#a8b8a2"
+    paper: "#fff9f0"
+  foreground: ink
+  background: paper
+  primary: accent
+typography:
+  fonts:
+    - family: Source Sans 3
+      source: google
+    - family: Merriweather
+      source: google
+  base: Source Sans 3
+  headings:
+    family: Merriweather
+    weight: 700
